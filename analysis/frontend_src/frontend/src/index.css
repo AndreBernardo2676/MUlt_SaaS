@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 30 20% 98%;
+  --foreground: 20 10% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 10% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 10% 20%;
+  --primary: 32 35% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 20% 95%;
+  --secondary-foreground: 20 10% 30%;
+  --muted: 30 15% 94%;
+  --muted-foreground: 20 8% 50%;
+  --accent: 30 20% 92%;
+  --accent-foreground: 20 10% 25%;
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 15% 88%;
+  --input: 30 15% 88%;
+  --ring: 32 35% 55%;
+  --radius: 0.75rem;
+
+  /* Brand colors */
+  --rose-gold: #C9A96E;
+  --rose-gold-light: #E8D5B7;
+  --rose-gold-dark: #A8834A;
+  --nude: #F5EDE0;
+  --cream: #FAF7F2;
+  --warm-white: #FEFCF9;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f5f0ea; }
+::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A8834A; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f0ebe4 25%, #e8dfd5 50%, #f0ebe4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+@layer utilities {
+  .text-rose-gold { color: #C9A96E; }
+  .bg-rose-gold { background-color: #C9A96E; }
+  .border-rose-gold { border-color: #C9A96E; }
+  .bg-nude { background-color: #F5EDE0; }
+  .bg-cream { background-color: #FAF7F2; }
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
